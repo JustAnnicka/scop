@@ -8,15 +8,15 @@ The aim of this project is to give me an introduction in WebGL and learning how 
 - I can choose between OpenGL, Vulkan, or Metal for my graphic API.
     - As I have some previous experience with WebGL I will opt for OpenGL for now. If i decide to redo the project in Rust I will implement Vulkan
 
-- There has to be a one-line coommand that checks for / installs all required dependencies to run the project.
+- There has to be a one-line command that checks for / installs all required dependencies to run the project.
     - For this I will use Cmake to get all dependencies using git submodules.
 
-- The only External libraries that are permitted are those for window and event management.
-    - I will either use GLFW (built in C, very minimalist, little bloat, Graphic Focus: 3D context (OpenGL/Vulkan)) or CrossWindow (C++, minimalist, Graphics Focus: Raw OS surfaces (Native APIs), has OS UI Dialogs)
-    - I am unsure if event managment includes weather I am allowes to use a library OpenGL loading library to load pointers to OpenGL functions in realtime or I have to do this manually 🙃. Best guess is that it means managing user inputs / UI interface libraries
+- The only external libraries that are permitted are those for window and event management.
+    - I will use GLFW for window management
+    - Loading OpenGL function pointers will be done manually
 
 - No external libraries for loading the 3d Object / loading shaders or creating matricies. Instead I will implement these myself using my chosen rendering library
-    - OpenGL 4.6 has has an included compilation for shaders within its library
+    - OpenGL 4.6 has has an included compilation for shaders within its library (currently)
 
 
 # NOTES
