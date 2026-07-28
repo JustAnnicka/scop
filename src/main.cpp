@@ -36,32 +36,6 @@ bool loadOpenGLFunctions() {
     return true;
 }
 
-/* int main(){
-    
-    GLFWwindow* window;
-
-    if(!glfwInit()){
-        return (-1);
-    }
-
-    window = glfwCreateWindow(640, 480, "Window", NULL, NULL);
-    glfwMakeContextCurrent(window);
-
-
-    while(!glfwWindowShouldClose(window)){
-        glfwPollEvents();
-
-        //glClear(GL_COLOR_BUFFER_BIT);
-
-        glfwSwapBuffers(window);
-    }
-
-    glfwTerminate();
-    return (0);
-}
- */
-
-
 int main(void)
 {
     GLFWwindow* window;
@@ -89,6 +63,11 @@ int main(void)
         /* Render here */
      
         glClear(GL_COLOR_BUFFER_BIT);
+        glBegin(GL_TRIANGLES);
+        glVertex2f(-0.5f, -0.5f); // default vertext direction is between -1 and 1 for every axis
+        glVertex2f(0.0f, 0.5f);
+        glVertex2f(0.5f, -0.5f); 
+        glEnd();
 
         /* Swap front and back buffers */
         glfwSwapBuffers(window);
