@@ -12,6 +12,15 @@ cmake_policy(SET CMP0072 NEW) #define which version of lib we are using if more 
 #Find built-in system OpenGL Package
 find_package(OpenGL REQUIRED)
 
-add_executable(OpenGL src/main.cpp)
+add_executable(OpenGL 
+    src/main.cpp 
+    #incl/functionPointerOpenGL.hpp
+    src/functionPointerOpenGL.cpp
+)
+#Allows to only include the filename for headers rather than the full path
+#PRIVATE because currently only one targe. If we create a librate it would either be PUBLIC/INTERFACE
+target_include_directories(OpenGL PRIVATE incl) 
 
-target_link_libraries(OpenGL glfw OpenGL::GL)
+target_link_libraries(OpenGL 
+    glfw 
+    OpenGL::GL)

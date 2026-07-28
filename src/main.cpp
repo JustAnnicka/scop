@@ -1,40 +1,4 @@
-//#include <GLFW/glfw3.h>
-#define GLFW_INCLUDE_NONE // Prevents GLFW from automatically loading system gl.h
-// above addition is due being forced to manually handle the OpenGL pointers for functions
-#include <iostream>
-#include <GLFW/glfw3.h>
-#include <GL/gl.h>
-// test main
-
-// 1. Define the official Khronos OpenGL data types and function pointer signatures
-typedef unsigned int GLuint;
-typedef unsigned int GLenum;
-typedef int GLint;
-typedef char GLchar;
-typedef int GLsizei;
-
-typedef GLuint (APIENTRY * PFNGLCREATESHADERPROC) (GLenum type);
-typedef void (APIENTRY * PFNGLSHADERSOURCEPROC) (GLuint shader, GLsizei count, const GLchar* const* string, const GLint* length);
-typedef void (APIENTRY * PFNGLCOMPILESHADERPROC) (GLuint shader);
-
-// 2. Declare global variables to hold the function pointers
-PFNGLCREATESHADERPROC glCreateShader = nullptr;
-PFNGLSHADERSOURCEPROC glShaderSource = nullptr;
-PFNGLCOMPILESHADERPROC glCompileShader = nullptr;
-
-// 3. Create a helper function to manually fetch the memory addresses
-bool loadOpenGLFunctions() {
-    glCreateShader  = (PFNGLCREATESHADERPROC)glfwGetProcAddress("glCreateShader");
-    glShaderSource  = (PFNGLSHADERSOURCEPROC)glfwGetProcAddress("glShaderSource");
-    glCompileShader = (PFNGLCOMPILESHADERPROC)glfwGetProcAddress("glCompileShader");
-
-    // Always check if the graphics driver successfully returned the pointers
-    if (!glCreateShader || !glShaderSource || !glCompileShader) {
-        std::cerr << "Error: Failed to load modern OpenGL functions!" << std::endl;
-        return false;
-    }
-    return true;
-}
+#include "functionPointerOpenGL.hpp"
 
 int main(void)
 {
