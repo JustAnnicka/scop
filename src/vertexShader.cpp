@@ -25,9 +25,46 @@ unsigned int CompileShader(unsigned int type, const std::string& source){
 }
 // we this function to give us a unique id for the created shader
 unsigned int createShader(const std::string& vertexShader, const std::string& fragmentShader){
+
+    std::string vertexCode;
+    std::string fragmentCode;
+    std::ifstream vShaderFile;
+    std::ifstream fShaderFile;
+    
+    vShaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
+    fShaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
+    try{
+        vShaderFile.open(vertexShader);
+        fShaderFile.open(fragmentShader);
+
+        std::stringstream vShaderStream, fShaderStream;
+        // read file's buffer contents into streams
+        vShaderStream << vShaderFile.rdbuf();
+        fShaderStream << fShaderFile.rdbuf();	
+        // close file handlers
+        vShaderFile.close();
+        fShaderFile.close();
+        // convert stream into string
+        vertexCode   = vShaderStream.str();
+        fragmentCode = fShaderStream.str();		
+    }
+    catch (const std::ios_base::failure& e) {
+        std::cerr << "ERROR::SHADER::FILE_NOT_SUCCESSFULLY_READ" << std::endl;
+        std::cerr << "System Error Code: " << errno << std::endl;
+        std::cerr << "System Error Message: " << std::strerror(errno) << std::endl;
+    
+    }
+    catch (const std::exception& e) {
+        // Fallback for other standard exceptions
+        std::cerr << "General Error: " << e.what() << std::endl;
+    }
+    catch(std::ifstream::failure& e){
+        std::cout << "ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ" << e.what() << std::endl;
+    }
+    
     unsigned int program = glCreateProgram();
-    unsigned int vs = CompileShader(GL_VERTEX_SHADER, vertexShader);
-    unsigned int fs = CompileShader(GL_FRAGMENT_SHADER, fragmentShader);
+    unsigned int vs = CompileShader(GL_VERTEX_SHADER, vertexCode);
+    unsigned int fs = CompileShader(GL_FRAGMENT_SHADER, fragmentCode);
 
     glAttachShader(program, vs);
     glAttachShader(program, fs);
