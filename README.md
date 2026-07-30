@@ -71,6 +71,16 @@ Use Cmake to build the program and check for all dependencies
 cmake -B build
 ```
 
+> [!NOTE]
+> In VSCode using the run button will start the program in the current wordking directory of the terminal. Ie on first run the build will run in the ```build``` directory as intended but if you swith your directory in the terminal it will then launch from the cwd making the paths to certain files in the program incorrrect as they are relative (ie the shader files).
+
+>> Please ensure you are running the program from the build directory.
+
+To manually launch the program ensure you are in the build directory and execute the following command:
+```
+./Scop
+```
+
 # Resources
 ## General 
 - [Rust vs CPP: Performance safety and use cases comparision](https://www.codeporting.com/blog/rust_vs_cpp_performance_safety_and_use_cases_compared)
@@ -85,10 +95,12 @@ cmake -B build
 
 ## OpenGL
 - [Wiki](https://wikis.khronos.org/opengl/Main_Page)
+- [Docs](https://docs.gl)
 - [Load OpenGL Functions](https://wikis.khronos.org/opengl/Load_OpenGL_Functions)
 - [Core Profile (pdf)](https://registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf)
 - [Raw OpenGL](https://alain.xyz/blog/raw-opengl)
 - [Shading language specifications (pdf)](https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.pdf)
+- [Learning about shaders](https://learnopengl.com/Getting-started/Shaders)
 
 ## Vulkan
 - [Vulkan specifications](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#preamble)s
@@ -96,3 +108,6 @@ cmake -B build
 
 ## GLFW
 - [Documentation](https://www.glfw.org/documentation.html)
+
+## OBJ
+- [Dataformats](https://paulbourke.net/dataformats/obj/)
