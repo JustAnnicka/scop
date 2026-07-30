@@ -1,4 +1,3 @@
-//Defining function pointers signatures, Global Variables
 #pragma once
 //as well as a  helper function to fetch memory address with GLFW
 #define GLFW_INCLUDE_NONE // Prevents GLFW from automatically loading system gl.h
@@ -14,9 +13,18 @@ typedef int GLint;
 typedef char GLchar;
 typedef int GLsizei; */
 
+typedef GLuint (APIENTRY * PFNGLCREATEPROGRAMPROC) (void);
+typedef void (APIENTRY * PFNGLLINKPROGRAMPROC) (GLuint program);
+typedef void (APIENTRY * PFNGLVALIDATEPROGRAMPROC) (GLuint program);
+typedef void (APIENTRY * PFNGLUSEPROGRAMPROC) (GLuint program);
+
 typedef GLuint (APIENTRY * PFNGLCREATESHADERPROC) (GLenum type);
 typedef void (APIENTRY * PFNGLSHADERSOURCEPROC) (GLuint shader, GLsizei count, const GLchar* const* string, const GLint* length);
 typedef void (APIENTRY * PFNGLCOMPILESHADERPROC) (GLuint shader);
+typedef void (APIENTRY * PFNGLATTACHSHADERPROC) (GLuint program, GLuint shader);
+typedef void (APIENTRY * PFNGLDELETESHADERPROC) (GLuint shader);
+typedef void (APIENTRY * PFNGLGETSHADERIVPROC) (GLuint shader, GLenum pname, GLint *params);
+typedef void (APIENTRY * PFNGLGETSHADERINFOLOGPROC) (GLuint shader, GLsizei maxLength, GLsizei *length, GLchar *infoLog);
 
 typedef void (APIENTRY * PFNGLGENBUFFERSPROC) (GLsizei n, GLuint* buffers);
 typedef void (APIENTRY * PFNGLBINDBUFFERSPROC) (GLenum target, GLuint buffer);
@@ -28,16 +36,25 @@ typedef void (APIENTRY * PFNGLVERTEXATTRIBPOINTERPROC) (GLuint index, GLint size
 
 // 2. Declare global variables to hold the function pointers
 // extern = "this variable exists somewhere, but don't allocate storage here"
-extern PFNGLCREATESHADERPROC glCreateShader;
-extern PFNGLSHADERSOURCEPROC glShaderSource;
-extern PFNGLCOMPILESHADERPROC glCompileShader;
+extern PFNGLCREATEPROGRAMPROC glCreateProgram; //Creates a program object
+extern PFNGLLINKPROGRAMPROC glLinkProgram; //Links a program object
+extern PFNGLVALIDATEPROGRAMPROC glValidateProgram; //Validates a program object. Checks whether the executables contained in program can execute given the current OpenGL state
+extern PFNGLUSEPROGRAMPROC glUseProgram; //Installs a program object as part of current rendering state
 
-extern PFNGLGENBUFFERSPROC glGenBuffers;
-extern PFNGLBINDBUFFERSPROC glBindBuffer;
-extern PFNGLBUFFERDATAPROC glBufferData;
+extern PFNGLCREATESHADERPROC glCreateShader; // Creates a shader object
+extern PFNGLSHADERSOURCEPROC glShaderSource; // Replaces the source code in a shader object
+extern PFNGLCOMPILESHADERPROC glCompileShader; // Compiles a shader object
+extern PFNGLATTACHSHADERPROC glAttachShader; // Attaches a shader object to a program object
+extern PFNGLDELETESHADERPROC glDeleteShader; // Deletes a shader object. Frees the memory and invalidates the name associated with the shader object.
+extern PFNGLGETSHADERIVPROC glGetShaderiv; // glGetShader returns in params the value of a parameter for a specific shader object. (TYPE, DELETE_STATUS, COMPILE_STATUS, INFO_LOG_LENGTH, SOURCE_LENGTH)
+extern PFNGLGETSHADERINFOLOGPROC glGetShaderInfoLog; //  Returns the information log for a shader object
 
-extern PFNGLENABLEVERTEXATTRIBARRAYPROC glEnableVertexAttribArray;
-extern PFNGLVERTEXATTRIBPOINTERPROC glVertexAttribPointer;
+extern PFNGLGENBUFFERSPROC glGenBuffers; //generate buffer object names
+extern PFNGLBINDBUFFERSPROC glBindBuffer; //bind a named buffer object
+extern PFNGLBUFFERDATAPROC glBufferData; //creates and initializes a buffer object's data store
+
+extern PFNGLENABLEVERTEXATTRIBARRAYPROC glEnableVertexAttribArray; //Enable or disable a generic vertex attribute array
+extern PFNGLVERTEXATTRIBPOINTERPROC glVertexAttribPointer; // define an array of generic vertex attribute data
 
 //function to fetch memory addresses
 bool loadOpenGLFunctions();

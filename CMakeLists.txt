@@ -14,8 +14,8 @@ find_package(OpenGL REQUIRED)
 
 add_executable(OpenGL 
     src/main.cpp 
-    #incl/functionPointerOpenGL.hpp
     src/functionPointerOpenGL.cpp
+    src/vertexShader.cpp
 )
 #Allows to only include the filename for headers rather than the full path
 #PRIVATE because currently only one targe. If we create a librate it would either be PUBLIC/INTERFACE

@@ -1,4 +1,4 @@
-#include "functionPointerOpenGL.hpp"
+#include "vertexShader.hpp"
 
 int main(void)
 {
@@ -42,6 +42,30 @@ int main(void)
     // the size in the BufferData is in bytes
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (const void*)0); // if we have more attributes ie faces we need to call this again with those dedicated
+
+
+    //Write actual shader (these will be moved to actuals files)
+    std::string vertexShader = 
+    "#version 330 core\n"
+    "\n"
+    "layout(location = 0) in vec4 position;"
+    "\n"
+    "void main(){\n"
+    "gl_Position = position;\n"
+    "}\n";
+
+    std::string fragmentShader = 
+    "#version 330 core\n"
+    "\n"
+    "layout(location = 0) out vec4 color;"
+    "\n"
+    "void main(){\n"
+    "color = vec4(1.0, 0.0, 0.0, 1.0);\n"
+    "}\n";
+
+
+    unsigned int shader = createShader(vertexShader, fragmentShader);
+    glUseProgram(shader);
 
     /* Loop until the user closes the window */
     while (!glfwWindowShouldClose(window)){
