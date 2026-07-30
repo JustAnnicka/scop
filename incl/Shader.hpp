@@ -7,7 +7,7 @@
 #include <cerrno>      // For errno
 #include <cstring> 
 
-#include <unistd.h>
+#include <unistd.h> //for getcwd
 #include <limits.h>
 #include "functionPointerOpenGL.hpp"
 

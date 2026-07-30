@@ -17,6 +17,7 @@ typedef GLuint (APIENTRY * PFNGLCREATEPROGRAMPROC) (void);
 typedef void (APIENTRY * PFNGLLINKPROGRAMPROC) (GLuint program);
 typedef void (APIENTRY * PFNGLVALIDATEPROGRAMPROC) (GLuint program);
 typedef void (APIENTRY * PFNGLUSEPROGRAMPROC) (GLuint program);
+typedef void (APIENTRY * PFNGLDELETEROGRAMPROC) (GLuint program);
 
 typedef GLuint (APIENTRY * PFNGLCREATESHADERPROC) (GLenum type);
 typedef void (APIENTRY * PFNGLSHADERSOURCEPROC) (GLuint shader, GLsizei count, const GLchar* const* string, const GLint* length);
@@ -40,6 +41,7 @@ extern PFNGLCREATEPROGRAMPROC glCreateProgram; //Creates a program object
 extern PFNGLLINKPROGRAMPROC glLinkProgram; //Links a program object
 extern PFNGLVALIDATEPROGRAMPROC glValidateProgram; //Validates a program object. Checks whether the executables contained in program can execute given the current OpenGL state
 extern PFNGLUSEPROGRAMPROC glUseProgram; //Installs a program object as part of current rendering state
+extern PFNGLDELETEROGRAMPROC glDeleteProgram; //frees the memory and invalidates the name associated with the program object specified by program. 
 
 extern PFNGLCREATESHADERPROC glCreateShader; // Creates a shader object
 extern PFNGLSHADERSOURCEPROC glShaderSource; // Replaces the source code in a shader object

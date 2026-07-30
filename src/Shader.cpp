@@ -1,4 +1,4 @@
-#include "vertexShader.hpp"
+#include "Shader.hpp"
 
 //we are giving OpenGL a string of our shaders source code (they can be read in from a file and be different formats ie binary)
 unsigned int CompileShader(unsigned int type, const std::string& source){
@@ -33,6 +33,11 @@ unsigned int createShader(const std::string& vertexShader, const std::string& fr
     
     vShaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
     fShaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
+    char* cwd = getcwd(nullptr, 0); // Allocates memory automatically
+    if (cwd) {
+        std::cerr << cwd << std::endl;
+        free(cwd); // Must free manually
+    }
     try{
         vShaderFile.open(vertexShader);
         fShaderFile.open(fragmentShader);

@@ -4,6 +4,7 @@ PFNGLCREATEPROGRAMPROC glCreateProgram = nullptr;
 PFNGLLINKPROGRAMPROC glLinkProgram = nullptr;
 PFNGLVALIDATEPROGRAMPROC glValidateProgram = nullptr;
 PFNGLUSEPROGRAMPROC glUseProgram = nullptr;
+PFNGLDELETEROGRAMPROC glDeleteProgram = nullptr;
 
 PFNGLCREATESHADERPROC glCreateShader = nullptr;
 PFNGLSHADERSOURCEPROC glShaderSource = nullptr;
@@ -27,6 +28,7 @@ bool loadOpenGLFunctions() {
     glLinkProgram  = (PFNGLLINKPROGRAMPROC)glfwGetProcAddress("glLinkProgram");
     glValidateProgram  = (PFNGLVALIDATEPROGRAMPROC)glfwGetProcAddress("glValidateProgram");
     glUseProgram  = (PFNGLUSEPROGRAMPROC)glfwGetProcAddress("glUseProgram");
+    glDeleteProgram  = (PFNGLDELETEROGRAMPROC)glfwGetProcAddress("glDeleteProgram");
     
     //Shaders
     glCreateShader  = (PFNGLCREATESHADERPROC)glfwGetProcAddress("glCreateShader");
@@ -47,7 +49,7 @@ bool loadOpenGLFunctions() {
     glVertexAttribPointer = (PFNGLVERTEXATTRIBPOINTERPROC)glfwGetProcAddress("glVertexAttribPointer");
 
     // check if the graphics driver successfully returned the pointers
-    if (!glCreateProgram || !glLinkProgram || !glValidateProgram || !glUseProgram) {
+    if (!glCreateProgram || !glLinkProgram || !glValidateProgram || !glUseProgram ||!glDeleteProgram) {
         std::cerr << "Error: Failed to load modern OpenGL functions! (Program)" << std::endl;
         return false;
     }
@@ -64,7 +66,7 @@ bool loadOpenGLFunctions() {
         return false;
     }
     //in theory we done need the error messages as we are the true false values of all and then in the main check for it
-    return glCreateProgram  && glLinkProgram && glValidateProgram && glUseProgram
+    return glCreateProgram  && glLinkProgram && glValidateProgram && glUseProgram && glDeleteProgram
         && glCreateShader && glShaderSource && glCompileShader && glAttachShader && glDeleteShader && glGetShaderiv && glGetShaderInfoLog
         && glGenBuffers && glBindBuffer && glBufferData && glGenBuffers&& glBufferData;
 }
