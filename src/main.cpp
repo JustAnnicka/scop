@@ -1,4 +1,4 @@
-#include "functionPointerOpenGL.hpp"
+#include "Shader.hpp"
 
 int main(void)
 {
@@ -6,32 +6,58 @@ int main(void)
 
     /* Initialize the library */
     if (!glfwInit())
-        return -1;
+        return -1; //can error handle here (print error msg)
 
+    std::cout << glGetString(GL_VERSION) << std::endl;
     /* Create a windowed mode window and its OpenGL context */
     window = glfwCreateWindow(640, 480, "OpenGL", NULL, NULL);
-    if (!window)
-    {
+    if (!window){
         glfwTerminate();
         return -1;
     }
-
-    /* Make the window's context current */
+     /* Make the window's context current */
     glfwMakeContextCurrent(window);
+
+    if (!loadOpenGLFunctions()) {
+        std::cerr << "Failed to load OpenGL functions!" << std::endl;
+        return -1;                     // don't continue if loading failed
+    }
 
     //Setting color or window
     glClearColor(0.25f, 0.5f, 0.75f, 1.0f);
+
+    float positions[6] = {
+        -0.5f, -0.5f, 
+         0.0f,  0.5f,
+         0.5f, -0.5f
+    };
+
+    unsigned int buffer;
+
+    //create a buffer (gets bound to the variable kinda acts as an id for the buffer when it is needed)
+    glGenBuffers(1, &buffer);
+    glBindBuffer(GL_ARRAY_BUFFER, buffer); //bind the buffer to a type (this is how we select what should be drawn in the window)
+    glBufferData(GL_ARRAY_BUFFER, 6 * sizeof(float), positions, GL_STATIC_DRAW);//specify the data (no need to load data into it, but rather give it a size)
+    // rather than doing manual number we can do sizeof(positions). Though later I guess we want this to be equal to the different object sizes
+    // the size in the BufferData is in bytes
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (const void*)0); // if we have more attributes ie faces we need to call this again with those dedicated
+
+    //Encountering weird problem where at times the cwd is the root and other times the build directory. Causing errors with opening the files [this is due to  VScode run button excecuting the program from cwd of terminal]
+    std::string vertexShader = "../res/shaders/vertexShader.vs";
+    std::string fragmentShader = "../res/shaders/normalShader.fs";
+
+    unsigned int shader = createShader(vertexShader, fragmentShader);
+    glUseProgram(shader);
+
     /* Loop until the user closes the window */
-    while (!glfwWindowShouldClose(window))
-    {
+    while (!glfwWindowShouldClose(window)){
         /* Render here */
-     
+
+        //Calling the vertex buffer here for when we want to update the image in realtime
         glClear(GL_COLOR_BUFFER_BIT);
-        glBegin(GL_TRIANGLES);
-        glVertex2f(-0.5f, -0.5f); // default vertext direction is between -1 and 1 for every axis
-        glVertex2f(0.0f, 0.5f);
-        glVertex2f(0.5f, -0.5f); 
-        glEnd();
+        glDrawArrays(GL_TRIANGLES, 0, 3);//we use this if we dont have an index buffer
+        //glDrawElements(GL_TRIANGLES, 3, float, NULL);//we use this with an index buffer
 
         /* Swap front and back buffers */
         glfwSwapBuffers(window);
@@ -40,6 +66,7 @@ int main(void)
         glfwPollEvents();
     }
 
+    glDeleteProgram(shader);
     glfwTerminate();
     return 0;
 }
