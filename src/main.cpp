@@ -1,4 +1,4 @@
-#include "functionPointerOpenGL.hpp"
+#include "Shader.hpp"
 
 int main(void)
 {
@@ -43,6 +43,13 @@ int main(void)
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (const void*)0); // if we have more attributes ie faces we need to call this again with those dedicated
 
+    //Encountering weird problem where at times the cwd is the root and other times the build directory. Causing errors with opening the files [this is due to  VScode run button excecuting the program from cwd of terminal]
+    std::string vertexShader = "../res/shaders/vertexShader.vs";
+    std::string fragmentShader = "../res/shaders/normalShader.fs";
+
+    unsigned int shader = createShader(vertexShader, fragmentShader);
+    glUseProgram(shader);
+
     /* Loop until the user closes the window */
     while (!glfwWindowShouldClose(window)){
         /* Render here */
@@ -59,6 +66,7 @@ int main(void)
         glfwPollEvents();
     }
 
+    glDeleteProgram(shader);
     glfwTerminate();
     return 0;
 }
