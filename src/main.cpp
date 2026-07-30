@@ -26,10 +26,18 @@ int main(void)
     //Setting color or window
     glClearColor(0.25f, 0.5f, 0.75f, 1.0f);
 
-    float positions[6] = {
-        -0.5f, -0.5f, 
-         0.0f,  0.5f,
-         0.5f, -0.5f
+    //Vertex buffer
+    float positions[] = {
+        -0.5f, -0.5f, // [0] 
+         0.5f, -0.5f, // [1]
+         0.5f,  0.5f, // [2]
+        -0.5f,  0.5f  // [3]
+    };
+
+    //IndexBuffer - always need to be unsigned ints (to be a valid reference to an index)
+    unsigned int indicies[] = {
+        0, 1, 2, //these reference the index of the needed point in position
+        2, 3, 0
     };
 
     unsigned int buffer;
@@ -37,9 +45,14 @@ int main(void)
     //create a buffer (gets bound to the variable kinda acts as an id for the buffer when it is needed)
     glGenBuffers(1, &buffer);
     glBindBuffer(GL_ARRAY_BUFFER, buffer); //bind the buffer to a type (this is how we select what should be drawn in the window)
-    glBufferData(GL_ARRAY_BUFFER, 6 * sizeof(float), positions, GL_STATIC_DRAW);//specify the data (no need to load data into it, but rather give it a size)
-    // rather than doing manual number we can do sizeof(positions). Though later I guess we want this to be equal to the different object sizes
-    // the size in the BufferData is in bytes
+    glBufferData(GL_ARRAY_BUFFER, sizeof(positions), positions, GL_STATIC_DRAW);//specify the data (no need to load data into it, but rather give it a size)
+
+    unsigned int ibo; //index buffer object
+
+    glGenBuffers(1, &ibo);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo); //bind the buffer to a type (this is how we select what should be drawn in the window)
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, 6 * sizeof(unsigned int), indicies, GL_STATIC_DRAW);//specify the data (no need to load data into it, but rather give it a size)
+
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (const void*)0); // if we have more attributes ie faces we need to call this again with those dedicated
 
@@ -56,8 +69,8 @@ int main(void)
 
         //Calling the vertex buffer here for when we want to update the image in realtime
         glClear(GL_COLOR_BUFFER_BIT);
-        glDrawArrays(GL_TRIANGLES, 0, 3);//we use this if we dont have an index buffer
-        //glDrawElements(GL_TRIANGLES, 3, float, NULL);//we use this with an index buffer
+      //glDrawArrays(GL_TRIANGLES, 0, 3);//we use this if we dont have an index buffer
+        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);//we use this with an index buffer
 
         /* Swap front and back buffers */
         glfwSwapBuffers(window);
