@@ -1,4 +1,5 @@
 #include "Shader.hpp"
+#include "utils.hpp"
 
 int main(void)
 {
@@ -57,8 +58,8 @@ int main(void)
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (const void*)0); // if we have more attributes ie faces we need to call this again with those dedicated
 
     //Encountering weird problem where at times the cwd is the root and other times the build directory. Causing errors with opening the files [this is due to  VScode run button excecuting the program from cwd of terminal]
-    std::string vertexShader = "../res/shaders/vertexShader.vs";
-    std::string fragmentShader = "../res/shaders/normalShader.fs";
+    std::string vertexShader = "res/shaders/vertexShader.vs";
+    std::string fragmentShader = "res/shaders/normalShader.fs";
 
     unsigned int shader = createShader(vertexShader, fragmentShader);
     glUseProgram(shader);
@@ -70,7 +71,9 @@ int main(void)
         //Calling the vertex buffer here for when we want to update the image in realtime
         glClear(GL_COLOR_BUFFER_BIT);
       //glDrawArrays(GL_TRIANGLES, 0, 3);//we use this if we dont have an index buffer
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);//we use this with an index buffer
+        
+        GLCall(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr)); //we use this with an index buffer
+        //ASSERT(GLLogCall());
 
         /* Swap front and back buffers */
         glfwSwapBuffers(window);
