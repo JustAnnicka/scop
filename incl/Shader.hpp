@@ -1,3 +1,5 @@
+#pragma once
+
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -10,6 +12,7 @@
 #include <unistd.h> //for getcwd
 #include <limits.h>
 #include "functionPointerOpenGL.hpp"
+#include "utils.hpp"
 
 //TO DO: Make this into a Shader class
 
